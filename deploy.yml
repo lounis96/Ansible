@@ -1,0 +1,31 @@
+---
+- name: Deploy Apache container using docker
+  hosts: prod
+  become: true
+  tasks:
+    - name: install required packages
+      yum:
+        name:
+          - docker
+          - python3-pip
+        state: present
+
+    - name: install docker python module
+      pip:
+        name: docker
+ 
+    - name: start and ansible docker service
+      service:
+        name: docker
+        state: started
+        enabled: true
+    
+    - name: run apache container
+      docker_container:
+        name: apache
+        image: httpd
+        state: started
+        published_ports:
+          - "80:80"
+ 
+

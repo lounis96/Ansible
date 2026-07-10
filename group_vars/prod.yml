@@ -1,0 +1,4 @@
+ansible_user: root
+ansible_password: "1234"
+ansible_become: true
+ansible_become_method: sudo
